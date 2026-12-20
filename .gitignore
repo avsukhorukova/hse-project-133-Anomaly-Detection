@@ -1,1 +1,18 @@
+# Данные и обученные модели
 *.parquet
+artifacts/*.joblib
+
+# Виртуальные окружения
+.venv/
+.venv-api/
+
+# Переменные окружения
+.env
+
+# Временные файлы Python и Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Системные файлы macOS
+.DS_Store
