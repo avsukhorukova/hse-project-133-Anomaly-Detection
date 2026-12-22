@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from pydantic import ConfigDict
 from typing import Literal
+from datetime import datetime
 
 # Опишем структуру ответа сервиса
 class InfoResponse(BaseModel):
@@ -61,3 +62,30 @@ class PredictionResponse(BaseModel):
 # Опишем ответ при проверке готовности сервиса
 class HealthResponse(BaseModel):
     status: str
+
+
+# Схема для отображения истории предсказаний
+class HistoryItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    prediction: Literal[0, 1]
+    probability: float
+    threshold: float
+    model_version: str
+    create_at: datetime
+
+# Схема для авторизации пользователя
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+# Схема для возвращения токена
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+# Схема ответа при удалении записи
+class DeleteResponse(BaseModel):
+    deleted_id: int

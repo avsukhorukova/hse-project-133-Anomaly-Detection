@@ -16,6 +16,7 @@ psycopg==3.3.10
 psycopg-binary==3.3.10
 pydantic==2.14.4
 pydantic-core==2.50.5
+pyjwt==2.15.1
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 pytz==2026.6
