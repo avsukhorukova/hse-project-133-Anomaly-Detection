@@ -1,6 +1,7 @@
 # Данные и обученные модели
 *.parquet
 artifacts/*.joblib
+!artifacts/model.joblib
 
 # Виртуальные окружения
 .venv/
@@ -13,6 +14,7 @@ artifacts/*.joblib
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Системные файлы macOS
 .DS_Store

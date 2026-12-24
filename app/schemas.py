@@ -89,3 +89,7 @@ class TokenResponse(BaseModel):
 # Схема ответа при удалении записи
 class DeleteResponse(BaseModel):
     deleted_id: int
+    
+# Схема ответа при возникновении ошибки
+class ErrorResponse(BaseModel):
+    detail: str

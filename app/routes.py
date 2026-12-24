@@ -18,6 +18,7 @@ from app.schemas import LoginRequest, TokenResponse
 
 from app.services import delete_prediction
 from app.schemas import DeleteResponse
+from app.schemas import ErrorResponse
 
 # Создадим маршрутизатор для нашего сервиса
 router = APIRouter()
@@ -47,7 +48,13 @@ def forward(
 @router.get(
     "/history",
     response_model=list[HistoryItem],
-    dependencies=[Depends(verify_token)]
+    dependencies=[Depends(verify_token)],
+    responses={
+        401: {
+            "model": ErrorResponse,
+            "description": "Отсутствует или недействителен JWT-токен"
+        }
+    }
 )
 def history(
     prediction: int | None = Query(default=None, ge=0, le=1),
@@ -58,7 +65,22 @@ def history(
     return get_history(db, prediction, limit, offset)
 
 # Получим токен после проверки логина и пароля
-@router.post("/token", response_model=TokenResponse)
+@router.post(
+    "/token",
+    response_model=TokenResponse,
+    description=(
+        "Введите логин и пароль администратора из файла .env. "
+        "Скопируйте полученный access_token и вставьте его "
+        "в поле Authorize без префикса Bearer. "
+        "Срок действия токена составляет 1 час."
+    ),
+    responses={
+        401: {
+            "model": ErrorResponse,
+            "description": "Неверный логин или пароль"
+        }
+    }
+)
 def login(data: LoginRequest):
     if not authenticate(data.username, data.password):
         raise HTTPException(
@@ -74,7 +96,17 @@ def login(data: LoginRequest):
 @router.delete(
     "/history",
     response_model=DeleteResponse,
-    dependencies=[Depends(verify_token)]
+    dependencies=[Depends(verify_token)],
+    responses={
+        401: {
+            "model": ErrorResponse,
+            "description": "Отсутствует или недействителен JWT-токен"
+        },
+        404: {
+            "model": ErrorResponse,
+            "description": "Предсказание не найдено"
+        }
+    }
 )
 def delete_history(
     prediction_id: int = Query(ge=1),
