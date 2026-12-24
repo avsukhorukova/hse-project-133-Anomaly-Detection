@@ -1,13 +1,17 @@
-FROM python:3.11-slim
+FROM python:3.11.15-slim
+
+COPY --from=ghcr.io/astral-sh/uv:0.9.16 /uv /uvx /bin/
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY pyproject.toml uv.lock .python-version ./
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN uv sync --locked --no-default-groups --no-cache
+
+ENV PATH="/app/.venv/bin:$PATH"
 
 COPY app/ app/
 

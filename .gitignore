@@ -6,6 +6,7 @@ artifacts/*.joblib
 # Виртуальные окружения
 .venv/
 .venv-api/
+.venv-check/
 
 # Переменные окружения
 .env
